@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mandala — The Art of Sacred Circles</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --gold-dim: #7a6230;
+    --deep: #0d0a06;
+    --deep2: #15110a;
+    --deep3: #1e1810;
+    --ink: #f5ecd7;
+    --ink-dim: #9e8e6e;
+    --crimson: #8b2020;
+    --teal: #1a5c5a;
+    --rose: #c17070;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.3s, height 0.3s, background 0.3s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition: transform 0.25s ease, width 0.3s, height 0.3s;
+    opacity: 0.5;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 24px 60px;
+    background: linear-gradient(to bottom, rgba(13,10,6,0.95), transparent);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+  .nav-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'Cinzel', serif;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center; align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+
+  .hero-mandala {
+    position: absolute;
+    width: 700px; height: 700px;
+    opacity: 0.08;
+    animation: slowSpin 60s linear infinite;
+  }
+
+  .hero-mandala-2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    opacity: 0.06;
+    animation: slowSpin 40s linear infinite reverse;
+  }
+
+  @keyframes slowSpin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  .hero-ornament {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.3s forwards;
+  }
+
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: var(--ink);
+    opacity: 0;
+    animation: fadeUp 1s ease 0.5s forwards;
+  }
+
+  .hero-title span {
+    color: var(--gold);
+    display: block;
+    font-size: 0.55em;
+    letter-spacing: 0.3em;
+    margin-top: 12px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .hero-divider {
+    display: flex; align-items: center; gap: 20px;
+    margin: 40px 0;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.7s forwards;
+  }
+  .hero-divider::before, .hero-divider::after {
+    content: '';
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold-dim));
+  }
+  .hero-divider::after { background: linear-gradient(to left, transparent, var(--gold-dim)); }
+  .hero-divider-symbol { color: var(--gold); font-size: 22px; }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink-dim);
+    max-width: 520px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 1s ease 0.9s forwards;
+  }
+
+  .hero-cta {
+    display: inline-block;
+    margin-top: 52px;
+    padding: 16px 48px;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 12px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.1s forwards;
+    transition: color 0.4s;
+  }
+  .hero-cta::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: var(--gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+  }
+  .hero-cta:hover { color: var(--deep); }
+  .hero-cta:hover::before { transform: scaleX(1); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SECTION SHARED */
+  section { padding: 100px 60px; }
+
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .section-title em {
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ORIGINS */
+  .origins {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--deep2);
+    border: 1px solid rgba(201,168,76,0.1);
+    padding: 80px;
+  }
+
+  .origins-text p {
+    color: var(--ink-dim);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+  }
+
+  .origins-visual {
+    display: flex; justify-content: center; align-items: center;
+    position: relative;
+  }
+
+  .mandala-badge {
+    width: 300px; height: 300px;
+    position: relative;
+  }
+
+  /* GEOMETRY LESSON */
+  .geometry {
+    background: var(--deep3);
+    max-width: 100%;
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .geometry-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .geometry-header { text-align: center; margin-bottom: 70px; }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: rgba(201,168,76,0.08);
+  }
+
+  .step-card {
+    background: var(--deep3);
+    padding: 48px 36px;
+    position: relative;
+    transition: background 0.4s;
+  }
+  .step-card:hover { background: var(--deep2); }
+
+  .step-number {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: rgba(201,168,76,0.12);
+    line-height: 1;
+    margin-bottom: 20px;
+    transition: color 0.4s;
+  }
+  .step-card:hover .step-number { color: rgba(201,168,76,0.25); }
+
+  .step-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .step-desc {
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .step-icon {
+    position: absolute;
+    top: 36px; right: 36px;
+    opacity: 0.4;
+    font-size: 1.5rem;
+  }
+
+  /* SVG MANDALA CANVAS */
+  .canvas-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .canvas-section .section-title,
+  .canvas-section .section-label { text-align: center; }
+
+  .mandala-showcase {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .mandala-card {
+    border: 1px solid rgba(201,168,76,0.15);
+    padding: 40px;
+    background: var(--deep2);
+    transition: border-color 0.4s, transform 0.4s;
+    cursor: pointer;
+  }
+  .mandala-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-6px);
+  }
+
+  .mandala-card svg {
+    width: 100%;
+    height: auto;
+    margin-bottom: 24px;
+    transition: transform 0.6s ease;
+  }
+  .mandala-card:hover svg { transform: rotate(30deg); }
+
+  .mandala-card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+
+  .mandala-card-desc {
+    font-size: 0.9rem;
+    color: var(--ink-dim);
+    font-style: italic;
+    line-height: 1.7;
+  }
+
+  /* TOOLS */
+  .tools-section {
+    background: var(--deep2);
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .tools-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .tools-list {
+    list-style: none;
+    margin-top: 40px;
+  }
+  .tools-list li {
+    display: flex;
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid rgba(201,168,76,0.08);
+    align-items: flex-start;
+  }
+  .tool-icon {
+    width: 44px; height: 44px; min-width: 44px;
+    border: 1px solid rgba(201,168,76,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  .tool-name {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    color: var(--gold);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .tool-desc { color: var(--ink-dim); font-size: 0.9rem; line-height: 1.7; }
+
+  /* PATTERNS */
+  .patterns-section { max-width: 1200px; margin: 0 auto; }
+
+  .patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+
+  .pattern-block {
+    display: flex; gap: 32px; align-items: flex-start;
+    padding: 40px;
+    border: 1px solid rgba(201,168,76,0.1);
+    background: var(--deep2);
+    transition: border-color 0.4s;
+  }
+  .pattern-block:hover { border-color: rgba(201,168,76,0.35); }
+
+  .pattern-visual {
+    width: 90px; min-width: 90px; height: 90px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .pattern-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 12px;
+    letter-spacing: 0.1em;
+  }
+
+  .pattern-desc {
+    color: var(--ink-dim);
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  /* PHILOSOPHY */
+  .philosophy {
+    text-align: center;
+    background: var(--deep3);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    border-bottom: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .philosophy blockquote {
+    font-family: 'IM Fell English', serif;
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    font-style: italic;
+    color: var(--ink);
+    max-width: 800px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
+  }
+
+  .philosophy blockquote::before {
+    content: '\201C';
+    color: var(--gold);
+    font-size: 4rem;
+    display: block;
+    line-height: 0.5;
+    margin-bottom: 20px;
+  }
+
+  .philosophy cite {
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    font-style: normal;
+  }
+
+  /* INTERACTIVE CANVAS */
+  .draw-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .draw-section .section-label,
+  .draw-section .section-title { text-align: center; }
+
+  .draw-container {
+    margin-top: 48px;
+    background: var(--deep2);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 40px;
+    display: inline-block;
+    width: 100%;
+  }
+
+  canvas#mandalaCanvas {
+    display: block;
+    margin: 0 auto;
+    border: 1px solid rgba(201,168,76,0.15);
+    background: #080603;
+    cursor: crosshair;
+  }
+
+  .draw-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .control-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 6px;
+    text-align: left;
+  }
+
+  .control-group { display: flex; flex-direction: column; }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    width: 120px; height: 2px;
+    background: rgba(201,168,76,0.2);
+    outline: none;
+  }
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    background: var(--gold);
+    border-radius: 50%;
+    cursor: pointer;
+  }
+
+  input[type="color"] {
+    width: 44px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.3);
+    background: transparent;
+    padding: 2px;
+    cursor: pointer;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 32px;
+    border: 1px solid rgba(201,168,76,0.4);
+    color: var(--gold);
+    background: transparent;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .btn:hover { background: rgba(201,168,76,0.1); }
+
+  /* SYMMETRY SELECTOR */
+  .sym-btns { display: flex; gap: 8px; }
+  .sym-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(201,168,76,0.2);
+    background: transparent;
+    color: var(--ink-dim);
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .sym-btn.active, .sym-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 60px;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,76,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.3em;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+
+  .footer-sub {
+    color: var(--ink-dim);
+    font-style: italic;
+    font-size: 0.95rem;
+    margin-bottom: 40px;
+  }
+
+  .footer-links {
+    display: flex; justify-content: center; gap: 40px;
+    list-style: none; margin-bottom: 40px;
+  }
+  .footer-links a {
+    color: var(--ink-dim);
+    text-decoration: none;
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    color: rgba(158,142,110,0.4);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* SEPARATOR */
+  .sep {
+    text-align: center;
+    padding: 20px;
+    color: rgba(201,168,76,0.2);
+    font-size: 1.5rem;
+    letter-spacing: 0.5em;
+  }
+
+  /* SCROLL REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 30px; }
+    .nav-links { display: none; }
+    section { padding: 60px 30px; }
+    .origins { grid-template-columns: 1fr; padding: 40px; gap: 40px; }
+    .origins-visual { display: none; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .mandala-showcase { grid-template-columns: 1fr; }
+    .tools-inner { grid-template-columns: 1fr; gap: 40px; }
+    .patterns-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <div class="nav-logo">Mandala</div>
+  <ul class="nav-links">
+    <li><a href="#origins">Origins</a></li>
+    <li><a href="#steps">Method</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#draw">Draw</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="hero-mandala" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="300" cy="300" r="280" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="240" stroke="#c9a84c" stroke-width="0.3"/>
+    <circle cx="300" cy="300" r="200" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="160" stroke="#c9a84c" stroke-width="0.3"/>
+    <circle cx="300" cy="300" r="120" stroke="#c9a84c" stroke-width="0.5"/>
+    <circle cx="300" cy="300" r="80" stroke="#c9a84c" stroke-width="0.3"/>
+    <circle cx="300" cy="300" r="40" stroke="#c9a84c" stroke-width="0.5"/>
+    <!-- Petals generated by radial lines -->
+    <g stroke="#c9a84c" stroke-width="0.4" opacity="0.8">
+      <line x1="300" y1="20" x2="300" y2="580"/>
+      <line x1="20" y1="300" x2="580" y2="300"/>
+      <line x1="102" y1="102" x2="498" y2="498"/>
+      <line x1="498" y1="102" x2="102" y2="498"/>
+      <line x1="300" y1="20" x2="300" y2="580"/>
+      <line x1="57" y1="184" x2="543" y2="416"/>
+      <line x1="57" y1="416" x2="543" y2="184"/>
+      <line x1="184" y1="57" x2="416" y2="543"/>
+      <line x1="416" y1="57" x2="184" y2="543"/>
+    </g>
+    <!-- Diamond shapes -->
+    <g stroke="#c9a84c" stroke-width="0.4" fill="none">
+      <path d="M300,60 L540,300 L300,540 L60,300 Z"/>
+      <path d="M300,130 L470,300 L300,470 L130,300 Z"/>
+    </g>
+  </svg>
+
+  <svg class="hero-mandala-2" viewBox="0 0 500 500" fill="none">
+    <g transform="translate(250,250)">
+      <circle r="230" stroke="#c9a84c" stroke-width="0.4"/>
+      <circle r="190" stroke="#c9a84c" stroke-width="0.6"/>
+      <circle r="150" stroke="#c9a84c" stroke-width="0.4"/>
+      <circle r="110" stroke="#c9a84c" stroke-width="0.6"/>
+      <circle r="70" stroke="#c9a84c" stroke-width="0.4"/>
+      <circle r="30" stroke="#c9a84c" stroke-width="0.6"/>
+    </g>
+  </svg>
+
+  <div class="hero-ornament">✦ &nbsp; The Art of Sacred Circles &nbsp; ✦</div>
+
+  <h1 class="hero-title">
+    MANDALA
+    <span>Where Geometry Meets the Soul</span>
+  </h1>
+
+  <div class="hero-divider">
+    <span class="hero-divider-symbol">◆</span>
+  </div>
+
+  <p class="hero-sub">
+    From Tibetan monasteries to modern studios — learn the ancient craft of drawing
+    mandalas, one circle at a time.
+  </p>
+
+  <a href="#origins" class="hero-cta">Begin Your Journey</a>
+</section>
+
+<!-- ORIGINS -->
+<section id="origins" style="padding: 100px 60px;">
+  <div class="origins reveal">
+    <div class="origins-text">
+      <div class="section-label">The Ancient Roots</div>
+      <h2 class="section-title">What is a <em>Mandala</em>?</h2>
+      <p>
+        The word mandala comes from Sanskrit — meaning <em>circle</em>. But it is far more than a shape.
+        It is a visual map of the cosmos, a meditation tool, and a window into the geometry underlying all life.
+      </p>
+      <p>
+        Originating in Hindu and Buddhist traditions over 4,000 years ago, mandalas appear in temples across
+        India, Nepal, Tibet, and Japan. They represent wholeness, unity, and the infinite cycle of existence.
+      </p>
+      <p>
+        Carl Jung later introduced mandalas to Western psychology, using them as tools for self-reflection
+        and integration. Today, mandala drawing is practiced worldwide — as art, therapy, and spiritual practice.
+      </p>
+    </div>
+    <div class="origins-visual">
+      <svg width="300" height="300" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(150,150)">
+          <circle r="140" stroke="#c9a84c" stroke-width="1" opacity="0.3"/>
+          <circle r="115" stroke="#c9a84c" stroke-width="0.5" opacity="0.5"/>
+          <circle r="90" stroke="#c9a84c" stroke-width="1" opacity="0.4"/>
+          <circle r="65" stroke="#c9a84c" stroke-width="0.5" opacity="0.6"/>
+          <circle r="40" stroke="#c9a84c" stroke-width="1" opacity="0.5"/>
+          <circle r="15" stroke="#c9a84c" stroke-width="1.5" opacity="0.8"/>
+          <!-- 8 petals at outer ring -->
+          <g opacity="0.6">
+            <ellipse rx="12" ry="30" transform="rotate(0) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(45) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(90) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(135) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(180) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(225) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(270) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="12" ry="30" transform="rotate(315) translate(0,-100)" fill="none" stroke="#c9a84c" stroke-width="1"/>
+          </g>
+          <!-- inner lotus -->
+          <g opacity="0.8">
+            <ellipse rx="8" ry="20" transform="rotate(0) translate(0,-55)" fill="#c9a84c" fill-opacity="0.2" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="8" ry="20" transform="rotate(60) translate(0,-55)" fill="#c9a84c" fill-opacity="0.2" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="8" ry="20" transform="rotate(120) translate(0,-55)" fill="#c9a84c" fill-opacity="0.2" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="8" ry="20" transform="rotate(180) translate(0,-55)" fill="#c9a84c" fill-opacity="0.2" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="8" ry="20" transform="rotate(240) translate(0,-55)" fill="#c9a84c" fill-opacity="0.2" stroke="#c9a84c" stroke-width="1"/>
+            <ellipse rx="8" ry="20" transform="rotate(300) translate(0,-55)" fill="#c9a84c" fill-opacity="0.2" stroke="#c9a84c" stroke-width="1"/>
+          </g>
+          <!-- spokes -->
+          <line x1="0" y1="-140" x2="0" y2="140" stroke="#c9a84c" stroke-width="0.4" opacity="0.3"/>
+          <line x1="-140" y1="0" x2="140" y2="0" stroke="#c9a84c" stroke-width="0.4" opacity="0.3"/>
+          <line x1="-99" y1="-99" x2="99" y2="99" stroke="#c9a84c" stroke-width="0.4" opacity="0.3"/>
+          <line x1="99" y1="-99" x2="-99" y2="99" stroke="#c9a84c" stroke-width="0.4" opacity="0.3"/>
+          <circle r="5" fill="#c9a84c" opacity="0.9"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<div class="sep">· · · ◆ · · ·</div>
+
+<!-- STEPS -->
+<section id="steps" class="geometry">
+  <div class="geometry-inner">
+    <div class="geometry-header reveal">
+      <div class="section-label">The Method</div>
+      <h2 class="section-title">Drawing a Mandala — <em>Step by Step</em></h2>
+    </div>
+
+    <div class="steps-grid reveal">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <div class="step-icon">⊙</div>
+        <div class="step-title">Find Your Center</div>
+        <p class="step-desc">Mark a single dot at the center of your paper. All lines, rings, and patterns will radiate from this sacred point. Use a ruler to find the exact center of your page.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <div class="step-icon">○</div>
+        <div class="step-title">Draw Concentric Rings</div>
+        <p class="step-desc">Using a compass, draw 4–6 circles of increasing radius around your center point. These will be your guide rings — the architectural structure of your mandala.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <div class="step-icon">✦</div>
+        <div class="step-title">Divide with Lines</div>
+        <p class="step-desc">Draw radiating lines from center outward — start with 4 (cross), then add diagonals for 8, then bisect for 16. These create the angular "wedges" of your mandala.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <div class="step-icon">❀</div>
+        <div class="step-title">Fill with Patterns</div>
+        <p class="step-desc">Work ring by ring from center outward. Fill each wedge with petals, dots, triangles, waves, or lines. Repeat the same pattern in all wedges of a ring for symmetry.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">05</div>
+        <div class="step-icon">◈</div>
+        <div class="step-title">Add Detail & Depth</div>
+        <p class="step-desc">Layer smaller details inside larger ones. Add teardrop petals, crosshatching, or stippling. Use pens of different thicknesses to vary your linework and create contrast.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">06</div>
+        <div class="step-icon">◉</div>
+        <div class="step-title">Ink & Erase</div>
+        <p class="step-desc">Once satisfied, trace over your pencil lines with a fine-liner or ink pen. Let it fully dry, then gently erase the pencil guide lines to reveal your clean mandala.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">07</div>
+        <div class="step-icon">🎨</div>
+        <div class="step-title">Color (Optional)</div>
+        <p class="step-desc">Color works inward to outward, or in alternating layers. Use complementary color schemes, or tone-on-tone shading within a single hue for a sophisticated look.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-number">08</div>
+        <div class="step-icon">✓</div>
+        <div class="step-title">Contemplate & Breathe</div>
+        <p class="step-desc">Mandala drawing is a meditation. Work slowly. Breathe with each stroke. The imperfections are part of the art — no mandala needs to be perfectly symmetrical to be beautiful.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep">· · · ◆ · · ·</div>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding: 100px 60px;">
+  <div class="canvas-section">
+    <div class="reveal">
+      <div class="section-label">Mandala Traditions</div>
+      <h2 class="section-title">Three Sacred <em>Styles</em></h2>
+    </div>
+
+    <div class="mandala-showcase reveal">
+      <!-- Tibetan -->
+      <div class="mandala-card">
+        <svg viewBox="0 0 240 240" fill="none">
+          <g transform="translate(120,120)">
+            <circle r="110" stroke="#c9a84c" stroke-width="1" opacity="0.4"/>
+            <circle r="90" stroke="#c9a84c" stroke-width="0.5"/>
+            <circle r="70" stroke="#c9a84c" stroke-width="1"/>
+            <circle r="50" stroke="#c9a84c" stroke-width="0.5"/>
+            <circle r="30" stroke="#c9a84c" stroke-width="1"/>
+            <circle r="10" fill="#c9a84c" fill-opacity="0.6"/>
+            <!-- 8 outer petals -->
+            <g opacity="0.7">
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(45)"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(90)"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(135)"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(180)"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(225)"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(270)"/>
+              <path d="M0,-90 C20,-70 20,-50 0,-30 C-20,-50 -20,-70 0,-90" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="0.8" transform="rotate(315)"/>
+            </g>
+            <!-- diamond -->
+            <path d="M0,-55 L55,0 L0,55 L-55,0 Z" stroke="#c9a84c" stroke-width="0.8" fill="none" opacity="0.6"/>
+          </g>
+        </svg>
+        <div class="mandala-card-name">Tibetan</div>
+        <div class="mandala-card-desc">Elaborate, multi-layered designs used in Buddhist ritual. Often made with colored sand by monks over weeks.</div>
+      </div>
+
+      <!-- Hindu -->
+      <div class="mandala-card">
+        <svg viewBox="0 0 240 240" fill="none">
+          <g transform="translate(120,120)">
+            <circle r="108" stroke="#c9a84c" stroke-width="1.5" opacity="0.5"/>
+            <circle r="85" stroke="#c9a84c" stroke-width="0.5"/>
+            <circle r="60" stroke="#c9a84c" stroke-width="1"/>
+            <circle r="35" stroke="#c9a84c" stroke-width="0.5"/>
+            <circle r="12" stroke="#c9a84c" stroke-width="1.5" fill="#c9a84c" fill-opacity="0.4"/>
+            <!-- 12 petals -->
+            <g>
+              <ellipse rx="9" ry="22" transform="rotate(0) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(30) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(60) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(90) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(120) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(150) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(180) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(210) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(240) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(270) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(300) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+              <ellipse rx="9" ry="22" transform="rotate(330) translate(0,-72)" fill="#c9a84c" fill-opacity="0.4" stroke="#c9a84c" stroke-width="0.8"/>
+            </g>
+            <!-- spokes -->
+            <line x1="0" y1="-108" x2="0" y2="108" stroke="#c9a84c" stroke-width="0.3" opacity="0.3"/>
+            <line x1="-108" y1="0" x2="108" y2="0" stroke="#c9a84c" stroke-width="0.3" opacity="0.3"/>
+            <line x1="-76" y1="-76" x2="76" y2="76" stroke="#c9a84c" stroke-width="0.3" opacity="0.3"/>
+            <line x1="76" y1="-76" x2="-76" y2="76" stroke="#c9a84c" stroke-width="0.3" opacity="0.3"/>
+          </g>
+        </svg>
+        <div class="mandala-card-name">Hindu / Kolam</div>
+        <div class="mandala-card-desc">Symmetrical lotus-inspired forms with 12-fold or 16-fold symmetry. Often used in puja and meditation.</div>
+      </div>
+
+      <!-- Modern Dot Art -->
+      <div class="mandala-card">
+        <svg viewBox="0 0 240 240" fill="none">
+          <g transform="translate(120,120)">
+            <circle r="108" stroke="#c9a84c" stroke-width="0.5" opacity="0.3"/>
+            <!-- dot rings -->
+            <g fill="#c9a84c">
+              <!-- r=95 -->
+              <circle cx="0" cy="-95" r="3" opacity="0.8"/>
+              <circle cx="67.2" cy="-67.2" r="3" opacity="0.8"/>
+              <circle cx="95" cy="0" r="3" opacity="0.8"/>
+              <circle cx="67.2" cy="67.2" r="3" opacity="0.8"/>
+              <circle cx="0" cy="95" r="3" opacity="0.8"/>
+              <circle cx="-67.2" cy="67.2" r="3" opacity="0.8"/>
+              <circle cx="-95" cy="0" r="3" opacity="0.8"/>
+              <circle cx="-67.2" cy="-67.2" r="3" opacity="0.8"/>
+              <!-- r=70 -->
+              <circle cx="0" cy="-70" r="4" opacity="0.7"/>
+              <circle cx="49.5" cy="-49.5" r="4" opacity="0.7"/>
+              <circle cx="70" cy="0" r="4" opacity="0.7"/>
+              <circle cx="49.5" cy="49.5" r="4" opacity="0.7"/>
+              <circle cx="0" cy="70" r="4" opacity="0.7"/>
+              <circle cx="-49.5" cy="49.5" r="4" opacity="0.7"/>
+              <circle cx="-70" cy="0" r="4" opacity="0.7"/>
+              <circle cx="-49.5" cy="-49.5" r="4" opacity="0.7"/>
+              <!-- r=50 -->
+              <circle cx="0" cy="-50" r="5" opacity="0.85"/>
+              <circle cx="35.4" cy="-35.4" r="5" opacity="0.85"/>
+              <circle cx="50" cy="0" r="5" opacity="0.85"/>
+              <circle cx="35.4" cy="35.4" r="5" opacity="0.85"/>
+              <circle cx="0" cy="50" r="5" opacity="0.85"/>
+              <circle cx="-35.4" cy="35.4" r="5" opacity="0.85"/>
+              <circle cx="-50" cy="0" r="5" opacity="0.85"/>
+              <circle cx="-35.4" cy="-35.4" r="5" opacity="0.85"/>
+              <!-- r=28 -->
+              <circle cx="0" cy="-28" r="4"/>
+              <circle cx="28" cy="0" r="4"/>
+              <circle cx="0" cy="28" r="4"/>
+              <circle cx="-28" cy="0" r="4"/>
+              <circle cx="19.8" cy="-19.8" r="4"/>
+              <circle cx="19.8" cy="19.8" r="4"/>
+              <circle cx="-19.8" cy="19.8" r="4"/>
+              <circle cx="-19.8" cy="-19.8" r="4"/>
+              <!-- center -->
+              <circle cx="0" cy="0" r="8" opacity="0.9"/>
+            </g>
+            <circle r="108" stroke="#c9a84c" stroke-width="1" opacity="0.3"/>
+          </g>
+        </svg>
+        <div class="mandala-card-name">Dot Work</div>
+        <div class="mandala-card-desc">A modern technique using dotting tools dipped in acrylic. Popularized in contemporary folk art and meditation journals.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools" class="tools-section">
+  <div class="tools-inner reveal">
+    <div>
+      <div class="section-label">Your Toolkit</div>
+      <h2 class="section-title">What You <em>Need</em></h2>
+      <p style="color: var(--ink-dim); line-height: 1.9; margin-top: 20px; font-size: 1rem;">
+        Mandala art requires very few tools. You can begin with a pencil and compass.
+        As your practice deepens, a few quality additions will transform your work.
+      </p>
+    </div>
+    <ul class="tools-list">
+      <li>
+        <div class="tool-icon">⊙</div>
+        <div>
+          <div class="tool-name">Compass</div>
+          <div class="tool-desc">The most essential tool. Use a quality metal compass with a lead or pen attachment to draw perfect circles. Set precise radii using a ruler.</div>
+        </div>
+      </li>
+      <li>
+        <div class="tool-icon">✏</div>
+        <div>
+          <div class="tool-name">Pencil & Eraser</div>
+          <div class="tool-desc">Start with an HB or H pencil — light enough to erase cleanly. Avoid pressing hard; guide marks should be ghost-light.</div>
+        </div>
+      </li>
+      <li>
+        <div class="tool-icon">✒</div>
+        <div>
+          <div class="tool-name">Fine-liner Pens</div>
+          <div class="tool-desc">Sakura Micron or Staedtler pens in 0.05, 0.2, 0.5mm allow varied line weights. Waterproof ink lets you color over lines.</div>
+        </div>
+      </li>
+      <li>
+        <div class="tool-icon">◧</div>
+        <div>
+          <div class="tool-name">Dotting Tools</div>
+          <div class="tool-desc">Used in dot-mandala art. Stylus tips, toothpicks, or embossing tools dipped in acrylic paint create perfect uniform dots.</div>
+        </div>
+      </li>
+      <li>
+        <div class="tool-icon">▣</div>
+        <div>
+          <div class="tool-name">Cartridge or Watercolor Paper</div>
+          <div class="tool-desc">Use 200gsm+ paper for ink work. Watercolor paper is ideal for painted mandalas — it handles wet media without warping.</div>
+        </div>
+      </li>
+      <li>
+        <div class="tool-icon">◐</div>
+        <div>
+          <div class="tool-name">Ruler & Protractor</div>
+          <div class="tool-desc">A 30cm ruler for radiating lines. A protractor to divide circles into equal segments — essential for 8, 12, or 16-fold symmetry.</div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="sep">· · · ◆ · · ·</div>
+
+<!-- PATTERNS -->
+<section style="padding: 100px 60px;">
+  <div class="patterns-section">
+    <div class="reveal" style="margin-bottom: 60px;">
+      <div class="section-label">The Vocabulary of Forms</div>
+      <h2 class="section-title">Essential Mandala <em>Patterns</em></h2>
+    </div>
+    <div class="patterns-grid reveal">
+      <div class="pattern-block">
+        <div class="pattern-visual">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <g transform="translate(40,40)">
+              <ellipse rx="6" ry="18" transform="rotate(0) translate(0,-22)" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+              <ellipse rx="6" ry="18" transform="rotate(60) translate(0,-22)" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+              <ellipse rx="6" ry="18" transform="rotate(120) translate(0,-22)" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+              <ellipse rx="6" ry="18" transform="rotate(180) translate(0,-22)" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+              <ellipse rx="6" ry="18" transform="rotate(240) translate(0,-22)" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+              <ellipse rx="6" ry="18" transform="rotate(300) translate(0,-22)" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+              <circle r="6" fill="#c9a84c"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="pattern-title">Lotus Petals</div>
+          <div class="pattern-desc">The most iconic mandala element. Draw identical ellipses radiating outward. Use 6, 8, or 12 petals per ring. Each ring can have a different petal size.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-visual">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <g transform="translate(40,40)">
+              <path d="M0,-35 L8,-8 L35,0 L8,8 L0,35 L-8,8 L-35,0 L-8,-8 Z" fill="#c9a84c" fill-opacity="0.3" stroke="#c9a84c" stroke-width="1"/>
+              <path d="M0,-20 L5,-5 L20,0 L5,5 L0,20 L-5,5 L-20,0 L-5,-5 Z" fill="#c9a84c" fill-opacity="0.5" stroke="#c9a84c" stroke-width="1"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="pattern-title">Star & Diamond</div>
+          <div class="pattern-desc">Geometric stars formed by intersecting lines or connected points. Can be created with 4, 6, or 8 points. Add inner stars for layered complexity.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-visual">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <g transform="translate(40,40)" stroke="#c9a84c" stroke-width="1.2">
+              <path d="M0,-30 Q15,-15 0,0 Q-15,-15 0,-30" fill="#c9a84c" fill-opacity="0.4"/>
+              <path d="M0,-30 Q15,-15 0,0 Q-15,-15 0,-30" fill="#c9a84c" fill-opacity="0.4" transform="rotate(90)"/>
+              <path d="M0,-30 Q15,-15 0,0 Q-15,-15 0,-30" fill="#c9a84c" fill-opacity="0.4" transform="rotate(180)"/>
+              <path d="M0,-30 Q15,-15 0,0 Q-15,-15 0,-30" fill="#c9a84c" fill-opacity="0.4" transform="rotate(270)"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="pattern-title">Teardrops & Paisley</div>
+          <div class="pattern-desc">Flame-shaped forms drawn between guide lines. Common in Indian art. Fill with crosshatching, dots, or leave hollow for a clean look.</div>
+        </div>
+      </div>
+
+      <div class="pattern-block">
+        <div class="pattern-visual">
+          <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+            <g fill="#c9a84c">
+              <circle cx="40" cy="14" r="4" opacity="0.9"/>
+              <circle cx="55" cy="22" r="3.5" opacity="0.8"/>
+              <circle cx="62" cy="38" r="3" opacity="0.7"/>
+              <circle cx="55" cy="55" r="3.5" opacity="0.8"/>
+              <circle cx="40" cy="62" r="4" opacity="0.9"/>
+              <circle cx="24" cy="55" r="3.5" opacity="0.8"/>
+              <circle cx="17" cy="38" r="3" opacity="0.7"/>
+              <circle cx="24" cy="22" r="3.5" opacity="0.8"/>
+              <circle cx="40" cy="38" r="6"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <div class="pattern-title">Dot Clusters</div>
+          <div class="pattern-desc">Simple yet powerful. Groups of dots placed at intersections of guide rings and spokes. Vary dot sizes from center outward for depth and rhythm.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy">
+  <blockquote>
+    The mandala is an archetypal image whose occurrence is attested throughout the ages. It signifies the wholeness of the self.
+  </blockquote>
+  <cite>— Carl Gustav Jung, Psychologist</cite>
+</section>
+
+<!-- INTERACTIVE DRAW -->
+<section id="draw" style="padding: 100px 60px; background: var(--deep2); border-top: 1px solid rgba(201,168,76,0.1);">
+  <div class="draw-section">
+    <div class="reveal">
+      <div class="section-label">Try It Yourself</div>
+      <h2 class="section-title">Draw Your Own <em>Mandala</em></h2>
+      <p style="color: var(--ink-dim); font-style: italic; margin-top: 8px;">Paint on the canvas — your strokes are mirrored with radial symmetry</p>
+    </div>
+
+    <div class="draw-container reveal">
+      <canvas id="mandalaCanvas" width="600" height="600"></canvas>
+
+      <div class="draw-controls">
+        <div class="control-group">
+          <span class="control-label">Symmetry</span>
+          <div class="sym-btns">
+            <button class="sym-btn" data-sym="4">4</button>
+            <button class="sym-btn active" data-sym="8">8</button>
+            <button class="sym-btn" data-sym="12">12</button>
+            <button class="sym-btn" data-sym="16">16</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Brush Size</span>
+          <input type="range" id="brushSize" min="1" max="20" value="3"/>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Color</span>
+          <input type="color" id="brushColor" value="#c9a84c"/>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Mode</span>
+          <div class="sym-btns">
+            <button class="sym-btn active" id="drawMode">Draw</button>
+            <button class="sym-btn" id="eraseMode">Erase</button>
+          </div>
+        </div>
+
+        <button class="btn" id="clearCanvas">Clear</button>
+        <button class="btn" id="downloadCanvas">Save</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">✦ MANDALA ✦</div>
+  <div class="footer-sub">The Art of Sacred Circles — A Timeless Practice</div>
+  <ul class="footer-links">
+    <li><a href="#origins">Origins</a></li>
+    <li><a href="#steps">Method</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#draw">Draw</a></li>
+  </ul>
+  <div class="footer-copy">May your circles be perfect and your mind be still.</div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+    setTimeout(() => {
+      ring.style.left = e.clientX + 'px';
+      ring.style.top = e.clientY + 'px';
+    }, 80);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => obs.observe(r));
+
+  // --- MANDALA CANVAS ---
+  const canvas = document.getElementById('mandalaCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = canvas.width / 2;
+  const cy = canvas.height / 2;
+
+  let isDrawing = false;
+  let lastX = 0, lastY = 0;
+  let symmetry = 8;
+  let brushSize = 3;
+  let brushColor = '#c9a84c';
+  let erasing = false;
+
+  // Draw guide circles
+  function drawGuides() {
+    ctx.save();
+    ctx.strokeStyle = 'rgba(201,168,76,0.08)';
+    ctx.lineWidth = 0.5;
+    [50, 100, 150, 200, 250].forEach(r => {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    // center dot
+    ctx.fillStyle = 'rgba(201,168,76,0.15)';
+    ctx.beginPath();
+    ctx.arc(cx, cy, 3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  drawGuides();
+
+  function drawSymmetric(x1, y1, x2, y2) {
+    const angleSlice = (Math.PI * 2) / symmetry;
+    const dx1 = x1 - cx, dy1 = y1 - cy;
+    const dx2 = x2 - cx, dy2 = y2 - cy;
+
+    ctx.save();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    if (erasing) {
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.strokeStyle = 'rgba(0,0,0,1)';
+    } else {
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.strokeStyle = brushColor;
+    }
+    ctx.lineWidth = brushSize;
+
+    for (let i = 0; i < symmetry; i++) {
+      const angle = angleSlice * i;
+      const cos = Math.cos(angle), sin = Math.sin(angle);
+
+      const rx1 = cx + dx1 * cos - dy1 * sin;
+      const ry1 = cy + dx1 * sin + dy1 * cos;
+      const rx2 = cx + dx2 * cos - dy2 * sin;
+      const ry2 = cy + dx2 * sin + dy2 * cos;
+
+      ctx.beginPath();
+      ctx.moveTo(rx1, ry1);
+      ctx.lineTo(rx2, ry2);
+      ctx.stroke();
+
+      // Mirror (reflect across each spoke)
+      const mrx1 = cx + (-dx1) * cos - dy1 * sin;
+      const mry1 = cy + (-dx1) * sin + dy1 * cos;
+      const mrx2 = cx + (-dx2) * cos - dy2 * sin;
+      const mry2 = cy + (-dx2) * sin + dy2 * cos;
+
+      ctx.beginPath();
+      ctx.moveTo(mrx1, mry1);
+      ctx.lineTo(mrx2, mry2);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  canvas.addEventListener('mousedown', (e) => {
+    isDrawing = true;
+    const rect = canvas.getBoundingClientRect();
+    lastX = e.clientX - rect.left;
+    lastY = e.clientY - rect.top;
+  });
+
+  canvas.addEventListener('mousemove', (e) => {
+    if (!isDrawing) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    drawSymmetric(lastX, lastY, x, y);
+    lastX = x; lastY = y;
+  });
+
+  canvas.addEventListener('mouseup', () => isDrawing = false);
+  canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+  // Touch support
+  canvas.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    isDrawing = true;
+    const rect = canvas.getBoundingClientRect();
+    lastX = e.touches[0].clientX - rect.left;
+    lastY = e.touches[0].clientY - rect.top;
+  });
+  canvas.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    if (!isDrawing) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = e.touches[0].clientX - rect.left;
+    const y = e.touches[0].clientY - rect.top;
+    drawSymmetric(lastX, lastY, x, y);
+    lastX = x; lastY = y;
+  });
+  canvas.addEventListener('touchend', () => isDrawing = false);
+
+  // Controls
+  document.querySelectorAll('.sym-btn[data-sym]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sym-btn[data-sym]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      symmetry = parseInt(btn.dataset.sym);
+    });
+  });
+
+  document.getElementById('brushSize').addEventListener('input', e => brushSize = e.target.value);
+  document.getElementById('brushColor').addEventListener('input', e => brushColor = e.target.value);
+
+  document.getElementById('drawMode').addEventListener('click', () => {
+    erasing = false;
+    document.getElementById('drawMode').classList.add('active');
+    document.getElementById('eraseMode').classList.remove('active');
+  });
+  document.getElementById('eraseMode').addEventListener('click', () => {
+    erasing = true;
+    document.getElementById('eraseMode').classList.add('active');
+    document.getElementById('drawMode').classList.remove('active');
+  });
+
+  document.getElementById('clearCanvas').addEventListener('click', () => {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    drawGuides();
+  });
+
+  document.getElementById('downloadCanvas').addEventListener('click', () => {
+    const link = document.createElement('a');
+    link.download = 'my-mandala.png';
+    link.href = canvas.toDataURL();
+    link.click();
+  });
+</script>
+</body>
+</html>
